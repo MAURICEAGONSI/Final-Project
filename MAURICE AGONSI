@@ -1,0 +1,143 @@
+
+## NFCS 2021 Section
+## SCF 2022 Section
+
+## Regression Analysis
+
+### NFCS 2021: OLS Regression
+```r
+nfcs_model_ols <- lm(
+savings_amount ~ literacy_score + age + education + HHINCOME + gender + race + factor(STATE),
+data = nfcs
+)
+summary(nfcs_model_ols)
+```
+
+### NFCS 2021: Logit Regression
+```r
+nfcs_model_logit <- glm(
+emergency_saving ~ literacy_score + age + education + HHINCOME + gender + race + factor(STATE),
+data = nfcs,
+family = binomial(link = "logit")
+)
+summary(nfcs_model_logit)
+```
+
+### SCF 2022: Survey-Weighted OLS
+```r
+scf_model_ols <- svyglm(
+LIQ ~ literacy_proxy + AGE + EDUC + INCOME + RACE + MARRIED,
+design = scf_design
+)
+summary(scf_model_ols)
+```
+
+### SCF 2022: Survey-Weighted Logit
+```r
+scf_model_logit <- svyglm(
+RETQLIQ ~ literacy_proxy + AGE + EDUC + INCOME + RACE + MARRIED,
+design = scf_design,
+family = quasibinomial()
+)
+summary(scf_model_logit)
+```
+
+### Combined Regression Table
+```r
+library(modelsummary)
+modelsummary(
+list(
+"NFCS OLS" = nfcs_model_ols,
+
+To interpret the Regression Code for my Project: Financial Literacy and Savings Habits
+I ask these questions:
+Does financial literacy influence savings behavior?
+and
+How strong is that relationship after controlling for income, education, demographics, and state differences?
+The regression code that I added directly answers those questions.
+
+ 1. NFCS OLS Model
+nfcs_model_ols <- lm(
+  savings_amount ~ literacy_score + age + education + HHINCOME + gender + race + factor(STATE),
+  data = nfcs
+)
+What this means for my project:
+•	Dependent variable: savings amount
+→ This represents how much people save.
+•	Main predictor: literacy score
+→ My financial literacy measure (0–6 correct answers).
+•	Controls: age, education, income, gender, race, state fixed effects
+→ These isolate the specific effect of literacy.
+Interpretation:
+•	The coefficient on literacy score means:
+For each additional correct literacy question, savings increase by β units, holding income, education, demographics, and state effects constant.
+This is direct evidence of my core research question.
+
+ 2. NFCS Logit Model
+nfcs_model_logit <- glm(
+  emergency_saving ~ literacy_score + age + education + HHINCOME + gender + race + factor(STATE),
+  data = nfcs,
+  family = binomial(link = "logit")
+)
+This means:
+•	Dependent variable: emergency_saving (1 = has emergency fund)
+→ A key savings habit indicator.
+Interpretation:
+•	If β > 0:
+Higher financial literacy significantly increases the probability of having emergency savings.
+Moving from low literacy (0–2 correct) to high literacy (5–6 correct) increases the probability of having emergency savings by X percentage points.
+
+ 3. SCF Survey-Weighted OLS
+scf_model_ols <- svyglm(
+  LIQ ~ literacy_proxy + AGE + EDUC + INCOME + RACE + MARRIED,
+  design = scf_design
+)
+This means:
+•	Dependent variable: LIQ
+→ Liquid financial assets (checking + savings + money market).
+•	Financial literacy proxy:
+SCF does not directly measure literacy, so I created a proxy:
+o	education,
+o	self-evaluated ability,
+o	planning behaviors,
+o	or a constructed index from SCF questions.
+Interpretation:
+This model tests whether more financially literate households hold more liquid wealth, even after controlling for demographics.
+This extends my NFCS findings into a wealth context, not just savings habits.
+
+ 4. SCF Survey-Weighted Logit
+scf_model_logit <- svyglm(
+  RETQLIQ ~ literacy_proxy + AGE + EDUC + INCOME + RACE + MARRIED,
+  design = scf_design,
+  family = quasibinomial()
+)
+What this means for my project:
+•	Dependent variable: RETQLIQ
+→ Indicator for having a retirement account (401k, IRA, etc.).
+Interpretation:
+•	The literacy proxy coefficient measures:
+Whether more financially literate households are more likely to participate in retirement savings vehicles.
+This addresses long-term vs. short-term saving behaviors.
+
+ 5. Combined Interpretation.
+The regression section is designed to help me answer these questions:
+1. Does financial literacy predict saving behavior?
+→ NFCS logit model (emergency saving)
+→ SCF logit model (retirement participation)
+2. Does literacy predict how much people save?
+→ NFCS OLS
+→ SCF OLS (liquid wealth)
+3. Is this relationship robust after controlling for income, education, and demographics?
+→ All models include controls.
+4. Does literacy matter more for some types of savings than others?
+•	Emergency vs. retirement
+•	liquid wealth vs. net worth
+•	short-term vs. long-term
+5. Is this relationship consistent across datasets?
+•	NFCS (behavior survey)
+•	SCF (detailed wealth survey)
+
+The regression code encompasses the project title as it turns "Financial Literacy and Savings Habits” into measurable, testable relationships
+
+
+
